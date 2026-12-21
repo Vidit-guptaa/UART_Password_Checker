@@ -37,7 +37,7 @@ module UART_RX_FIFO #(
     assign parity_error  = uart_parity_error;
     assign framing_error = uart_framing_error;
 
-    // Store only complete frames with correct parity, and only if space exists
+    // Complete and Correct Bytes with Space
     assign fifo_wr_en =
         uart_valid && !uart_parity_error && !fifo_full;
 
