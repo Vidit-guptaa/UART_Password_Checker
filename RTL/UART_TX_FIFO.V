@@ -24,7 +24,7 @@ module UART_TX_FIFO #(
     wire fifo_empty;
     reg  fifo_rd_en;
 
-    // Controller-to-transmitter signals
+    // Controller transmitter signals
     reg  [7:0] tx_data;
     reg        tx_start;
     wire       tx_serial;
@@ -114,7 +114,5 @@ module UART_TX_FIFO #(
             endcase
         end
     end
-
-
 
 endmodule
