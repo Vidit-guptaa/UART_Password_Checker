@@ -96,7 +96,7 @@ password_controller controller (
     .unlocked       (unlocked)
 );
 
-// Response handshake with UART TX FIFO
+// Response from TX FIFO
 assign response_ready = !tx_fifo_full;
 
 assign tx_wr_en   = response_valid && response_ready;
