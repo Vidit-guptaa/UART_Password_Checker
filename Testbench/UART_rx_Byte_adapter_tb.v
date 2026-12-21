@@ -83,7 +83,7 @@ module UART_rx_Byte_adapter_tb;
     wait (byte_valid === 1'b1);
     @(negedge clk);
 
-    // Keep the controller unready for five clock cycles.
+    // Keep the controller stalled for five clock cycles.
     repeat (5) begin
         if ((byte_valid !== 1'b1) ||
             (byte_data !== 8'h4C)) begin
