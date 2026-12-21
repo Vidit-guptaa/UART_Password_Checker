@@ -29,7 +29,6 @@ module UART_rx_Byte_adapter (
             byte_data  <= 8'b0;
             byte_valid <= 1'b0;
         end else begin
-            // Default to no FIFO read request.
             rx_rd_en <= 1'b0;
 
             case (state)
