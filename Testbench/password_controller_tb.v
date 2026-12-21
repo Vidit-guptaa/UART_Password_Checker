@@ -82,7 +82,7 @@ task check_response;
             $finish;
         end
 
-        // Keep ready low to test backpressure.
+        // Keep ready low 
         repeat (stall_cycles) begin
             @(negedge clk);
 
@@ -119,7 +119,7 @@ initial begin
     send_byte(8'h33); // 3
     send_byte(8'h34); // 4
 
-    // Expect G, with response_ready held low for 5 cycles
+    // Expect G
     check_response(8'h47, 5);
 
     if (unlocked !== 1'b1) begin
