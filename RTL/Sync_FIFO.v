@@ -19,18 +19,12 @@ module Sync_FIFO #(
 
     wire do_write;
     wire do_read;
-
-    // Storage for DEPTH words, each DATA_WIDTH bits wide
     reg [DATA_WIDTH-1:0] mem [0:DEPTH-1];
-
-    // Read/write pointers address entries in the storage array
     localparam PTR_WIDTH =
         (DEPTH <= 2) ? 1 : $clog2(DEPTH);
 
     reg [PTR_WIDTH-1:0] wr_ptr;
     reg [PTR_WIDTH-1:0] rd_ptr;
-
-    // Count must represent every occupancy from 0 through DEPTH
     localparam COUNT_WIDTH =
         (DEPTH < 2) ? 1 : $clog2(DEPTH + 1);
 
@@ -42,7 +36,7 @@ module Sync_FIFO #(
 assign do_write = wr_en && !full;
 assign do_read  = rd_en && !empty;
 
-//Advance Data and Pointers
+//Advance Data and Read-Write Pointers
     always @(posedge clk or posedge reset) begin
         if (reset) begin
             wr_ptr   <= 0;
@@ -85,4 +79,3 @@ assign do_read  = rd_en && !empty;
         end
     end
 
-endmodule
