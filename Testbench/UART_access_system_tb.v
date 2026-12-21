@@ -162,7 +162,7 @@ initial begin
     send_uart_byte(8'h33); // 3
     send_uart_byte(8'h34); // 4
 
-    // The system should return G for a successful login.
+    // The system should return a successful login.
     check_uart_response(8'h47); // G
 
     if (unlocked !== 1'b1) begin
