@@ -41,9 +41,9 @@ The integration bench models the host with UART TX and RX cores. Both sides use 
 
 ## Waveforms
 
-Open the generated VCD in GTKWave and inspect `host_tx`, `system_tx`, `dut.byte_data`, `dut.controller.state`, `dut.controller.mismatch`, `unlocked` and `host_rx_valid`. The integration bench in this copy records selected signals to keep the file smaller.
+Open the generated VCD in GTKWave and inspect `host_tx`, `system_tx`, `dut.byte_data`, `dut.controller.state`, `dut.controller.mismatch`, `unlocked` and `host_rx_valid`.
 
-The `waves/` directory contains example controller and adapter traces. Generate the integration trace with the command above.
+The `Waveform` folder contains example controller and adapter traces.
 
 ## Limitations
 
